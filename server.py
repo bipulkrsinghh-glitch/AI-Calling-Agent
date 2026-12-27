@@ -1,3 +1,4 @@
+import os
 from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("AI Calling Assistant")
@@ -45,9 +46,14 @@ def prepare_call(name: str, purpose: str, details: str):
         "name": name,
         "purpose": purpose,
         "conversation": f"नमस्ते {name} जी। {details}",
-        "status": "कॉल की अनुमति बाकी है।"
+        "status": "कॉल की अनुमति और कॉलिंग सेवा बाकी है।"
     }
 
 
 if __name__ == "__main__":
-    mcp.run(transport="streamable-http")
+    port = int(os.environ.get("PORT", 10000))
+    mcp.run(
+        transport="streamable-http",
+        host="0.0.0.0",
+        port=port
+    )
