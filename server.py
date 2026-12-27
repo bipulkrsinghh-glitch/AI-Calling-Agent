@@ -1,7 +1,13 @@
 import os
 from mcp.server.fastmcp import FastMCP
 
-mcp = FastMCP("AI Calling Assistant")
+port = int(os.environ.get("PORT", 10000))
+
+mcp = FastMCP(
+    "AI Calling Assistant",
+    host="0.0.0.0",
+    port=port
+)
 
 
 @mcp.tool()
@@ -51,9 +57,4 @@ def prepare_call(name: str, purpose: str, details: str):
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 10000))
-    mcp.run(
-        transport="streamable-http",
-        host="0.0.0.0",
-        port=port
-    )
+    mcp.run(transport="streamable-http")
